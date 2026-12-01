@@ -2,6 +2,30 @@
 
 This file documents changes to the `workbench-azure` library, including notes on how to upgrade to new versions.
 
+## 2.0
+
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.0-TRAVIS-REPLACE-ME"`
+
+### Breaking changes
+
+Removed all AKS support:
+- `AzureContainerService`, `AzureContainerServiceInterp` and the test mock `FakeAzureContainerService`
+- models `AKSClusterName`, `AKSServer`, `AKSToken`, `AKSCertificate` and `AKSCredentials`
+
+### Upgrade path
+
+Remove all use of the APIs above. There is no replacement.
+
+This library no longer brings in `io.kubernetes:client-java` and its transitive dependencies (such as `okhttp`,
+`okio`, `gson`, `protobuf-java`, bouncycastle and the AWS SDK). If your application relied on any of these being
+present, declare them explicitly.
+
+### Dependency changes
+| Dependency                                                | Old Version | New Version |
+|-----------------------------------------------------------|:-----------:|------------:|
+| com.azure.resourcemanager:azure-resourcemanager-containerservice | 2.32.0 |     removed |
+| io.kubernetes:client-java                                 |   24.0.0    |     removed |
+
 ## 1.2
 
 SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "1.2-fccb671"`

@@ -66,16 +66,10 @@ object Dependencies {
   val googleKms: ModuleID = "com.google.cloud" % "google-cloud-kms" % "2.55.0"
   val googleComputeNew: ModuleID = "com.google.cloud" % "google-cloud-compute" % "1.40.0"
   val googleDataproc: ModuleID =    "com.google.cloud" % "google-cloud-dataproc" % "4.27.0"
-  val googleContainer: ModuleID = "com.google.cloud" % "google-cloud-container" % "2.31.0"
-  val kubernetesClient: ModuleID = "io.kubernetes" % "client-java" % "24.0.0"
   val googleBigQueryNew: ModuleID = "com.google.cloud" % "google-cloud-bigquery" % "2.34.1"
   val google2CloudBilling = "com.google.cloud" % "google-cloud-billing" % "2.30.0"
   val googleStorageTransferService: ModuleID = "com.google.cloud" % "google-cloud-storage-transfer" % "1.30.0"
   val googleResourceManager =  "com.google.cloud" % "google-cloud-resourcemanager" % "1.32.0"
-
-  //the below v1 module is a dependency for v2 because it contains the OAuth scopes necessary to created scoped credentials
-  val googleContainerV1: ModuleID = "com.google.apis" % "google-api-services-container" % "v1-rev20231024-2.0.0"
-
 
 
   val circeCore: ModuleID = "io.circe" %% "circe-core" % circeVersion
@@ -109,7 +103,6 @@ object Dependencies {
   val azureIdentity =  "com.azure" % "azure-identity" % "1.18.0"
   val azureRelay =     "com.azure.resourcemanager" % "azure-resourcemanager-relay" % "1.0.0-beta.2"
   val azureStorageBlob =  "com.azure" % "azure-storage-blob" % "12.28.1"
-  val azureResourceManagerContainerService = "com.azure.resourcemanager" % "azure-resourcemanager-containerservice" % "2.32.0"
   val azureResourceManagerApplicationInsights =
     "com.azure.resourcemanager" % "azure-resourcemanager-applicationinsights" % "1.0.0"
   val azureResourceManagerBatchAccount =
@@ -190,9 +183,6 @@ object Dependencies {
     log4cats,
     circeFs2,
     catsMtl,
-    googleContainer,
-    kubernetesClient,
-    googleContainerV1,
     sealerate,
     google2CloudBilling,
     googleStorageTransferService,
@@ -207,8 +197,6 @@ object Dependencies {
     azureIdentity,
     azureRelay,
     azureStorageBlob,
-    azureResourceManagerContainerService,
-    kubernetesClient,
     azureResourceManagerApplicationInsights,
     azureResourceManagerBatchAccount,
     azureServiceBus,

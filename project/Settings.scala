@@ -76,7 +76,7 @@ object Settings {
     "org.apache.httpcomponents" % "httpclient" % "4.5.14",
     // Needed to override opencensus
     "io.grpc" % "grpc-protobuf" % "1.59.0",
-    // Needed to override kubernetes client
+    // Security override for protobuf-java
     "com.google.protobuf" % "protobuf-java" % "3.25.5"
   )
 
@@ -128,13 +128,13 @@ object Settings {
   val google2Settings = commonSettings ++ List(
     name := "workbench-google2",
     libraryDependencies ++= google2Dependencies,
-    version := createVersion("0.44")
+    version := createVersion("1.0")
   ) ++ publishSettings
 
   val azureSettings = commonSettings ++ List(
     name := "workbench-azure",
     libraryDependencies ++= azureDependencies,
-    version := createVersion("1.2")
+    version := createVersion("2.0")
   ) ++ publishSettings
 
   val openTelemetrySettings = commonSettings ++ List(
