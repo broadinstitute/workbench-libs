@@ -103,7 +103,7 @@ object Settings {
   val util2Settings = commonSettings ++ List(
     name := "workbench-util2",
     libraryDependencies ++= util2Dependencies,
-    version := createVersion("1.1")
+    version := createVersion("1.2")
   ) ++ publishSettings
 
   val modelSettings = commonSettings ++ List(
