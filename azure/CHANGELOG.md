@@ -2,6 +2,24 @@
 
 This file documents changes to the `workbench-azure` library, including notes on how to upgrade to new versions.
 
+## 2.1
+
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.1-TRAVIS-REPLACE-ME"`
+
+Declares the transitive versions that `io.kubernetes:client-java` and `azure-resourcemanager-containerservice` used
+to raise before 2.0, so no dependency resolves lower than in 1.2. No code changes.
+
+### Dependency changes
+| Dependency                                    | Version in 2.0 | New Version |
+|-----------------------------------------------|:--------------:|------------:|
+| com.google.guava:guava                        | 32.1.3-jre     | 33.4.0-jre  |
+| com.google.guava:failureaccess                | 1.0.1          | 1.0.2       |
+| com.google.j2objc:j2objc-annotations          | 2.8            | 3.0.0       |
+| com.google.errorprone:error_prone_annotations | 2.21.1         | 2.38.0      |
+| org.checkerframework:checker-qual             | 3.37.0         | 3.43.0      |
+| org.bitbucket.b_c:jose4j                      | 0.9.4          | 0.9.6       |
+| org.slf4j:slf4j-api                           | 1.7.36         | 2.0.17      |
+
 ## 2.0
 
 SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.0-6b27de5"`

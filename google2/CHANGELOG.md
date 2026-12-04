@@ -2,6 +2,28 @@
 
 This file documents changes to the `workbench-google2` library, including notes on how to upgrade to new versions.
 
+## 1.1
+
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-google2" % "1.1-TRAVIS-REPLACE-ME"`
+
+Declares the transitive versions that `io.kubernetes:client-java` and the GKE container libraries used to raise
+before 1.0, so no dependency resolves lower than in 0.44. No code changes.
+
+### Dependency changes
+| Dependency                                                      | Version in 1.0 | New Version |
+|-----------------------------------------------------------------|:--------------:|------------:|
+| com.fasterxml.jackson.core:jackson-databind, jackson-annotations | 2.15.3         | 2.18.3      |
+| com.fasterxml.jackson.core:jackson-core                         | 2.17.2         | 2.18.3      |
+| com.google.auth:google-auth-library-credentials, -oauth2-http   | 1.28.0         | 1.35.0      |
+| com.google.guava:guava                                          | 33.3.1-jre     | 33.4.0-jre  |
+| com.google.errorprone:error_prone_annotations                   | 2.33.0         | 2.38.0      |
+| com.google.code.gson:gson                                       | 2.11.0         | 2.13.1      |
+| com.google.http-client:google-http-client, -gson                | 1.45.0         | 1.47.0      |
+| commons-codec:commons-codec                                     | 1.17.1         | 1.18.0      |
+| io.grpc:grpc-api, grpc-context                                  | 1.67.1         | 1.70.0      |
+| org.bitbucket.b_c:jose4j                                        | 0.9.4          | 0.9.6       |
+| org.slf4j:slf4j-api                                             | 2.0.9          | 2.0.17      |
+
 ## 1.0
 
 SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-google2" % "1.0-6b27de5"`

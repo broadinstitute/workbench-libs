@@ -167,7 +167,36 @@ object Dependencies {
     logstashLogback
   ).map(excludeGuavaJDK5)
 
-  val google2Dependencies = commonDependencies ++ Seq(
+  // Transitive versions that the removed Kubernetes/GKE/AKS clients used to raise. They are declared
+  // dependencies (not dependencyOverrides) so the published POMs keep these versions as a floor for consumers.
+  val transitivePinsGuava: Seq[ModuleID] = Seq(
+    "com.google.guava" % "guava" % "33.4.0-jre",
+    "com.google.guava" % "failureaccess" % "1.0.2",
+    "com.google.j2objc" % "j2objc-annotations" % "3.0.0",
+    "org.checkerframework" % "checker-qual" % "3.43.0",
+    "com.google.errorprone" % "error_prone_annotations" % "2.38.0"
+  )
+  val transitivePinSlf4j: ModuleID = "org.slf4j" % "slf4j-api" % "2.0.17"
+  val transitivePinJose4j: ModuleID = jose4j.withRevision("0.9.6")
+  val google2TransitivePins: Seq[ModuleID] = transitivePinsGuava ++ Seq(
+    transitivePinSlf4j,
+    transitivePinJose4j,
+    "com.fasterxml.jackson.core" % "jackson-annotations" % "2.18.3",
+    "com.fasterxml.jackson.core" % "jackson-core" % "2.18.3",
+    "com.fasterxml.jackson.core" % "jackson-databind" % "2.18.3",
+    "com.google.auth" % "google-auth-library-credentials" % "1.35.0",
+    "com.google.auth" % "google-auth-library-oauth2-http" % "1.35.0",
+    "com.google.code.gson" % "gson" % "2.13.1",
+    "com.google.http-client" % "google-http-client" % "1.47.0",
+    "com.google.http-client" % "google-http-client-gson" % "1.47.0",
+    "commons-codec" % "commons-codec" % "1.18.0",
+    "io.grpc" % "grpc-api" % "1.70.0",
+    "io.grpc" % "grpc-context" % "1.70.0"
+  )
+  val azureTransitivePins: Seq[ModuleID] = transitivePinsGuava ++ Seq(transitivePinSlf4j, transitivePinJose4j)
+
+  // jose4j is replaced by transitivePinJose4j, so the POM does not declare it twice.
+  val google2Dependencies = commonDependencies.filterNot(_ == jose4j) ++ Seq(
     catsEffect,
     googleRpc2,
     googleStorageNew,
@@ -189,7 +218,7 @@ object Dependencies {
     googleResourceManager,
     scalaCache,
     scalaTestMockito
-  )
+  ) ++ google2TransitivePins
 
   val azureDependencies = List(
     log4cats,
@@ -207,7 +236,7 @@ object Dependencies {
     byteBuddy
   ) ++ Seq(
     "net.minidev" % "json-smart" % jsonSmartV
-  )
+  ) ++ azureTransitivePins
 
   val openTelemetryDependencies = List(
     catsEffect,
