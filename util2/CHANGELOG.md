@@ -4,7 +4,7 @@ This file documents changes to the `workbench-util2` library, including notes on
 
 ## 1.2
 
-SBT dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-util2" % "1.2-TRAVIS-REPLACE-ME"`
+SBT dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-util2" % "1.2-6b27de5"`
 
 ### Changes
 

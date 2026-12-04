@@ -26,7 +26,7 @@ before 1.0, so no dependency resolves lower than in 0.44. No code changes.
 
 ## 1.0
 
-SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-google2" % "1.0-TRAVIS-REPLACE-ME"`
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-google2" % "1.0-6b27de5"`
 
 ### Breaking changes
 

@@ -22,7 +22,7 @@ to raise before 2.0, so no dependency resolves lower than in 1.2. No code change
 
 ## 2.0
 
-SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.0-TRAVIS-REPLACE-ME"`
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.0-6b27de5"`
 
 ### Breaking changes
 
