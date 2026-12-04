@@ -4,7 +4,7 @@ This file documents changes to the `workbench-azure` library, including notes on
 
 ## 2.1
 
-SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.1-TRAVIS-REPLACE-ME"`
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.1-2a3fbff"`
 
 Declares the transitive versions that `io.kubernetes:client-java` and `azure-resourcemanager-containerservice` used
 to raise before 2.0, so no dependency resolves lower than in 1.2. No code changes.

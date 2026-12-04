@@ -4,7 +4,7 @@ This file documents changes to the `workbench-google2` library, including notes 
 
 ## 1.1
 
-SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-google2" % "1.1-TRAVIS-REPLACE-ME"`
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-google2" % "1.1-2a3fbff"`
 
 Declares the transitive versions that `io.kubernetes:client-java` and the GKE container libraries used to raise
 before 1.0, so no dependency resolves lower than in 0.44. No code changes.
