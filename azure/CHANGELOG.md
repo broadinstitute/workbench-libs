@@ -4,7 +4,7 @@ This file documents changes to the `workbench-azure` library, including notes on
 
 ## 2.0
 
-SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.0-TRAVIS-REPLACE-ME"`
+SBT Dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-azure" % "2.0-6b27de5"`
 
 ### Breaking changes
 
