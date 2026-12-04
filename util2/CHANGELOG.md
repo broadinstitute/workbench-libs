@@ -2,6 +2,20 @@
 
 This file documents changes to the `workbench-util2` library, including notes on how to upgrade to new versions.
 
+## 1.2
+
+SBT dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-util2" % "1.2-TRAVIS-REPLACE-ME"`
+
+### Changes
+
+`withLogging` and `tracedLogging` no longer have special handling for `io.kubernetes.client.openapi.ApiException`.
+On failure they now always log the exception's `getMessage`, as for all other exceptions.
+
+### Upgrade path
+
+No source or API changes are required. If you call Kubernetes APIs through `withLogging` and need the response
+body in the log, add it to the exception message before the call fails.
+
 ## 1.1
 
 SBT dependency: `"org.broadinstitute.dsde.workbench" %% "workbench-util2" % "1.1-737147b"`

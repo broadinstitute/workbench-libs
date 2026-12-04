@@ -6,12 +6,6 @@ import java.time.Instant
 import cats.data.NonEmptyList
 import com.google.pubsub.v1.TopicName
 import org.broadinstitute.dsde.workbench.google2.DataprocRole.{Master, SecondaryWorker, Worker}
-import org.broadinstitute.dsde.workbench.google2.GKEModels.{
-  KubernetesClusterId,
-  KubernetesClusterName,
-  NodepoolId,
-  NodepoolName
-}
 import org.broadinstitute.dsde.workbench.google2.NotificationEventTypes._
 import org.broadinstitute.dsde.workbench.model.google._
 import org.broadinstitute.dsde.workbench.util2.InstanceName
@@ -63,16 +57,6 @@ object Generators {
   val genLocation = for {
     zoneLetter <- Gen.oneOf('a', 'b', 'c')
   } yield Location(s"us-central1-$zoneLetter")
-  val genKubernetesClusterId = for {
-    project <- genGoogleProject
-    location <- genLocation
-    clusterName <- Gen.uuid.map(x => KubernetesClusterName(x.toString))
-  } yield KubernetesClusterId(project, location, clusterName)
-  val genNodepoolName = Gen.uuid.map(x => NodepoolName(x.toString))
-  val genNodepoolId = for {
-    clusterId <- genKubernetesClusterId
-    nodepoolName <- genNodepoolName
-  } yield NodepoolId(clusterId, nodepoolName)
   val genDataprocRole = Gen.oneOf(Master, Worker, SecondaryWorker)
   val genDataprocRoleZonePreemptibility = for {
     role <- genDataprocRole

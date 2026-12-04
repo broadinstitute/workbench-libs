@@ -4,10 +4,8 @@ import cats.Show
 import cats.effect.{Resource, Sync, Temporal}
 import cats.mtl.Ask
 import cats.syntax.all._
-import com.google.api.client.googleapis.auth.oauth2.GoogleCredential
 import com.google.api.core.ApiFutureCallback
 import com.google.api.gax.core.{BackgroundResource, InstantiatingExecutorProvider}
-import com.google.api.services.container.ContainerScopes
 import com.google.auth.oauth2.{ServiceAccountCredentials, UserCredentials}
 import com.google.cloud.billing.v1.ProjectBillingInfo
 import com.google.cloud.compute.v1.Operation
@@ -75,15 +73,6 @@ package object google2 {
     for {
       credentialFile <- org.broadinstitute.dsde.workbench.util2.readFile(pathToCredential)
       credential <- Resource.eval(Sync[F].delay(UserCredentials.fromStream(credentialFile)))
-    } yield credential
-
-  // returns legacy GoogleCredential object which is only used for the legacy com.google.api.services client
-  def legacyGoogleCredential[F[_]: Sync](pathToCredential: String): Resource[F, GoogleCredential] =
-    for {
-      credentialFile <- org.broadinstitute.dsde.workbench.util2.readFile(pathToCredential)
-      credential <- Resource.eval(
-        Sync[F].delay(GoogleCredential.fromStream(credentialFile).createScoped(ContainerScopes.all()))
-      )
     } yield credential
 
   def backgroundResourceF[F[_]: Sync, A <: BackgroundResource](resource: => A): Resource[F, A] =
@@ -167,11 +156,6 @@ trait DoneCheckable[A] {
 }
 
 object DoneCheckableInstances {
-  implicit val containerDoneCheckable: DoneCheckable[com.google.container.v1.Operation] =
-    new DoneCheckable[com.google.container.v1.Operation] {
-      def isDone(op: com.google.container.v1.Operation): Boolean =
-        op.getStatus == com.google.container.v1.Operation.Status.DONE
-    }
   implicit val computeDoneCheckable: DoneCheckable[com.google.cloud.compute.v1.Operation] =
     new DoneCheckable[com.google.cloud.compute.v1.Operation] {
       def isDone(op: com.google.cloud.compute.v1.Operation): Boolean =
